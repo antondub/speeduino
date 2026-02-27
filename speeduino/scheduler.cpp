@@ -52,8 +52,9 @@ IgnitionSchedule ignitionSchedule1(IGN1_COUNTER, IGN1_COMPARE, IGN1_TIMER_DISABL
 IgnitionSchedule ignitionSchedule2(IGN2_COUNTER, IGN2_COMPARE, IGN2_TIMER_DISABLE, IGN2_TIMER_ENABLE);
 IgnitionSchedule ignitionSchedule3(IGN3_COUNTER, IGN3_COMPARE, IGN3_TIMER_DISABLE, IGN3_TIMER_ENABLE);
 IgnitionSchedule ignitionSchedule4(IGN4_COUNTER, IGN4_COMPARE, IGN4_TIMER_DISABLE, IGN4_TIMER_ENABLE);
+#if IGN_CHANNELS >= 5
 IgnitionSchedule ignitionSchedule5(IGN5_COUNTER, IGN5_COMPARE, IGN5_TIMER_DISABLE, IGN5_TIMER_ENABLE);
-
+#endif
 #if IGN_CHANNELS >= 6
 IgnitionSchedule ignitionSchedule6(IGN6_COUNTER, IGN6_COMPARE, IGN6_TIMER_DISABLE, IGN6_TIMER_ENABLE);
 #endif
@@ -99,7 +100,6 @@ void initialiseSchedulers()
     reset(ignitionSchedule2);
     reset(ignitionSchedule3);
     reset(ignitionSchedule4);
-    reset(ignitionSchedule5);
 #if (IGN_CHANNELS >= 5)
     reset(ignitionSchedule5);
 #endif
@@ -626,9 +626,11 @@ void disablePendingIgnSchedule(byte channel)
     case 3:
       if(ignitionSchedule4.Status == PENDING) { ignitionSchedule4.Status = OFF; }
       break;
+#if IGN_CHANNELS >= 5
     case 4:
       if(ignitionSchedule5.Status == PENDING) { ignitionSchedule5.Status = OFF; }
       break;
+#endif
 #if IGN_CHANNELS >= 6      
     case 6:
       if(ignitionSchedule6.Status == PENDING) { ignitionSchedule6.Status = OFF; }

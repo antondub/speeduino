@@ -83,7 +83,7 @@
    #define IGN_CHANNELS 8
   #else
    #define INJ_CHANNELS 4
-   #define IGN_CHANNELS 5
+   #define IGN_CHANNELS 4
   #endif
 #elif defined(__SAMD21G18A__)
   #define BOARD_H "board_samd21.h"

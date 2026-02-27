@@ -1017,8 +1017,10 @@ void initialiseAll(void)
         ignitionSchedule3.pEndCallback = endCoil3Charge;
         ignitionSchedule4.pStartCallback = beginCoil4Charge;
         ignitionSchedule4.pEndCallback = endCoil4Charge;
+#if IGN_CHANNELS >= 5
         ignitionSchedule5.pStartCallback = beginCoil5Charge;
         ignitionSchedule5.pEndCallback = endCoil5Charge;
+#endif
         break;
 
     case IGN_MODE_SINGLE:
@@ -1086,8 +1088,10 @@ void initialiseAll(void)
 
           ignitionSchedule4.pStartCallback = nullCallback;
           ignitionSchedule4.pEndCallback = nullCallback;
+#if IGN_CHANNELS >= 5
           ignitionSchedule5.pStartCallback = nullCallback;
           ignitionSchedule5.pEndCallback = nullCallback;
+#endif
 #if IGN_CHANNELS >= 6
           ignitionSchedule6.pStartCallback = nullCallback;
           ignitionSchedule6.pEndCallback = nullCallback;
@@ -1104,9 +1108,10 @@ void initialiseAll(void)
           ignitionSchedule3.pEndCallback = endCoil3and7Charge;
           ignitionSchedule4.pStartCallback = beginCoil4and8Charge;
           ignitionSchedule4.pEndCallback = endCoil4and8Charge;
-
+#if IGN_CHANNELS >= 5
           ignitionSchedule5.pStartCallback = nullCallback;
           ignitionSchedule5.pEndCallback = nullCallback;
+#endif
 #if IGN_CHANNELS >= 6
           ignitionSchedule6.pStartCallback = nullCallback;
           ignitionSchedule6.pEndCallback = nullCallback;
@@ -1131,8 +1136,10 @@ void initialiseAll(void)
           ignitionSchedule3.pEndCallback = endCoil3Charge;
           ignitionSchedule4.pStartCallback = beginCoil4Charge;
           ignitionSchedule4.pEndCallback = endCoil4Charge;
+#if IGN_CHANNELS >= 5
           ignitionSchedule5.pStartCallback = beginCoil5Charge;
           ignitionSchedule5.pEndCallback = endCoil5Charge;
+#endif
         }
         break;
 
@@ -1145,8 +1152,10 @@ void initialiseAll(void)
         ignitionSchedule3.pEndCallback = endCoil3Charge;
         ignitionSchedule4.pStartCallback = beginCoil4Charge;
         ignitionSchedule4.pEndCallback = endCoil4Charge;
+#if IGN_CHANNELS >= 5
         ignitionSchedule5.pStartCallback = beginCoil5Charge;
         ignitionSchedule5.pEndCallback = endCoil5Charge;
+#endif
 #if IGN_CHANNELS >= 6
         ignitionSchedule6.pStartCallback = beginCoil6Charge;
         ignitionSchedule6.pEndCallback = endCoil6Charge;
@@ -1223,8 +1232,10 @@ void initialiseAll(void)
         ignitionSchedule3.pEndCallback = endCoil3Charge;
         ignitionSchedule4.pStartCallback = beginCoil4Charge;
         ignitionSchedule4.pEndCallback = endCoil4Charge;
+#if IGN_CHANNELS >= 5
         ignitionSchedule5.pStartCallback = beginCoil5Charge;
         ignitionSchedule5.pEndCallback = endCoil5Charge;
+#endif
         break;
     }
 
