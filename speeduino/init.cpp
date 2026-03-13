@@ -182,7 +182,7 @@ void initialiseAll(void)
     {
       //First time running on this board
       resetConfigPages();
-      setPinMapping(3); //Force board to v0.4
+      setPinMapping(65); //Force board to v0.4
     }
     else { setPinMapping(configPage2.pinMapping); }
 
@@ -2613,6 +2613,45 @@ void setPinMapping(byte boardID)
       
     #endif
       break;
+
+    case 65:
+        pinBaro = PB0; // INP6 - Baro
+        pinTPS = PC0; // INP2 - TPS
+        pinMAP = PC1; // INP1 - MAP
+        pinIAT = PC2; // INP3 - IAT
+        pinCLT = PC3; // INP4 - CLT
+        pinO2 = PB1; //  INP5 - O2
+        pinBat = PA7; // INP8 - BAT
+        //pinBoost = PC6; //
+        pinIdle1 = PD4; // INJ7
+        pinTachOut = PB6; // HL5
+        pinIdle2 = PD5; // INJ8
+        //pinFlex = PD4;
+
+        pinCoil1 = PC4; // HL1
+        pinCoil2 = PA6; // HL2
+        pinCoil3 = PA4; // HL3
+        pinCoil4 = PA2; // HL4
+        pinInjector1 = PD9; // INJ1
+        pinInjector2 = PD10; // INJ2
+        pinInjector3 = PD11; // INJ3
+        pinInjector4 = PD12; // INJ4
+
+        pinTrigger = PE0; // INP12
+        pinTrigger2 = PE1; // INP11
+
+        //pinStepperEnable = PE2; //
+        pinFuelPump = PB7; // HL6
+        //pinStepperStep = PE5; //
+        pinFan = PD0; // INJ5
+        //pinStepperDir = PE7; //
+        //pinInjector5 = PE9; //
+        //pinInjector6 = PE11; //
+        //pinInjector8 = PE13; //
+        //pinInjector7 = PE14; //
+
+    break;
+
     default:
       #if defined(STM32F407xx)
       //Pin definitions for experimental board Tjeerd 

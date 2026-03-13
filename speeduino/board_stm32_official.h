@@ -28,6 +28,7 @@
 #else /*Default should be STM32F4*/
   #include "stm32f4xx_ll_tim.h"
 #endif
+
 /*
 ***********************************************************************************************************
 * General
@@ -49,7 +50,10 @@
 #ifndef word
   #define word(h, l) ((h << 8) | l) //word() function not defined for this platform in the main library
 #endif  
-  
+
+#define LED_BUILTIN PA1
+#define USER_BTN PA0
+
 #if defined(ARDUINO_BLUEPILL_F103C8) || defined(ARDUINO_BLUEPILL_F103CB) \
   || defined(ARDUINO_BLACKPILL_F401CC) || defined(ARDUINO_BLACKPILL_F411CE)
   //STM32 Pill boards
